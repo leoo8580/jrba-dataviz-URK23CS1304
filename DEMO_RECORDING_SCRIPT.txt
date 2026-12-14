@@ -1,0 +1,11 @@
+DEMO VIDEO PLAN (maximum 3 minutes)
+
+0:00–0:20 — Show the public GitHub repository and the project file structure.
+0:20–0:45 — In a terminal, run: python charts.py. Briefly show the five generated chart images.
+0:45–1:10 — Run: python bad_charts.py, then python redesign.py. Show one before/after pair and explain the 16.54 lie factor and the May coffee-cup ratio (4.48).
+1:10–1:45 — Open the live GitHub Pages dashboard. Change the dropdown to two different outlets and hover over a revenue point and heatmap cell.
+1:45–2:05 — Run: python story.py. Explain the cold-coffee share peak of 19.5% in May and its 3.8% low in November.
+2:05–2:30 — Run: python -m pytest -v and show all tests passing; then show the latest green GitHub Actions run.
+2:30–2:55 — Explain the key finding and the action: prepare cold-coffee stock and staffing before April, review after May.
+
+Record your own screen and voice. Do not submit this script as an MP4. Capture the real live dashboard and real green Actions run after publishing.
