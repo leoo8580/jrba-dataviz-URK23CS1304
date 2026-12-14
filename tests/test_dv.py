@@ -29,3 +29,9 @@ def test_hex_to_rgb_accepts_hash_and_short_form():
 def test_format_inr_uses_indian_grouping_for_lakh_and_crore():
     assert viz_utils.format_inr(1234567) == "₹12,34,567"
     assert viz_utils.format_inr(124582860) == "₹12,45,82,860"
+
+
+def test_nice_ceiling_keeps_exact_nice_values():
+    assert viz_utils.nice_ceiling(87) == 100
+    assert viz_utils.nice_ceiling(250) == 250
+    assert viz_utils.nice_ceiling(1234567) == 2000000
