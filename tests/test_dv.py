@@ -35,3 +35,8 @@ def test_nice_ceiling_keeps_exact_nice_values():
     assert viz_utils.nice_ceiling(87) == 100
     assert viz_utils.nice_ceiling(250) == 250
     assert viz_utils.nice_ceiling(1234567) == 2000000
+
+
+def test_pct_share_divides_by_sum():
+    assert viz_utils.pct_share([1,1,2]) == [25.0,25.0,50.0]
+    with pytest.raises(ValueError): viz_utils.pct_share([0,0])
