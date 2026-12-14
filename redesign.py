@@ -59,7 +59,7 @@ def main(argv=None):
     print('City share: '+', '.join(f'{k} {v:.1f}%' for k,v in share.items()))
     print(f"Contrast on white: yellow #F0E442 {contrast_ratio('#F0E442','#FFFFFF'):.2f}, navy #1F3864 {contrast_ratio('#1F3864','#FFFFFF'):.2f}")
     red,green=simulate_deuteranopia('#D62728'),simulate_deuteranopia('#2CA02C'); blue,orange=simulate_deuteranopia('#0072B2'),simulate_deuteranopia('#E69F00')
-    print(f'Deuteranopia: red -> {red}, green -> {green}, distance {colour_distance(red,green):.1f} -> 29.8')
-    print(f'Deuteranopia: blue -> {blue}, orange -> {orange}, distance {colour_distance(blue,orange):.1f} -> 228.0')
+    print(f'Deuteranopia: red -> {red}, green -> {green}, distance {colour_distance('#D62728','#2CA02C'):.1f} -> {colour_distance(red,green):.1f}')
+    print(f'Deuteranopia: blue -> {blue}, orange -> {orange}, distance {colour_distance('#0072B2','#E69F00'):.1f} -> {colour_distance(blue,orange):.1f}')
     return 0
 if __name__=='__main__': sys.exit(main())

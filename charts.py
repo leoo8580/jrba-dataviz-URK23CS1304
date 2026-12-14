@@ -33,8 +33,16 @@ def temp_vs_cold_coffee(sales,weather):
 def _finish(fig):
     fig.tight_layout(rect=(0,.04,1,1)); fig.text(.01,.01,SOURCE,fontsize=8); return fig
 def chart_q1(monthly):
-    fig,ax=plt.subplots(figsize=(8,5)); ax.plot(monthly.index,monthly.values,marker='o',color=PALETTE['blue'])
-    ax.set(title='Revenue peaked in May 2025',xlabel='Month in 2025',ylabel='Revenue (₹ lakh)'); ax.set_ylim(0,max(monthly.values)/100000*1.12); ax.set_yticks(ax.get_yticks(),[f'{v/100000:.0f}' for v in ax.get_yticks()]); ax.tick_params(axis='x',rotation=45)
+    # AI-assisted fix: convert rupees to lakh before plotting because the axis is labelled ₹ lakh.
+    fig, ax = plt.subplots(figsize=(8, 5))
+    revenue_lakh = monthly.astype(float) / 100000
+    ax.plot(monthly.index, revenue_lakh, marker='o', color=PALETTE['blue'])
+    best_month = monthly.idxmax()
+    ax.set_title(f'Revenue peaked in {best_month} at ₹{monthly.max()/100000:.1f} lakh')
+    ax.set_xlabel('Month in 2025')
+    ax.set_ylabel('Revenue (₹ lakh)')
+    ax.set_ylim(bottom=0)
+    ax.tick_params(axis='x', rotation=45)
     return _finish(fig)
 def chart_q2(outlets):
     fig,ax=plt.subplots(figsize=(8,5)); s=outlets.sort_values()

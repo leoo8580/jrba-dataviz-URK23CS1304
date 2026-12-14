@@ -117,3 +117,16 @@ def test_story_mix_and_chart(sales):
 
 def test_nice_ceiling_rejects_nonpositive():
     with pytest.raises(ValueError): viz_utils.nice_ceiling(0)
+
+
+def test_chart_q1_plots_monthly_revenue_in_lakh_and_starts_at_zero():
+    import matplotlib.pyplot as plt
+    from charts import chart_q1, monthly_revenue, load_sales
+    fig = chart_q1(monthly_revenue(load_sales()))
+    ax = fig.axes[0]
+    assert len(ax.lines) == 1
+    assert len(ax.lines[0].get_ydata()) == 12
+    assert max(ax.lines[0].get_ydata()) == pytest.approx(114.5125)
+    assert ax.get_ylim()[0] == 0
+    assert ax.get_ylabel() == "Revenue (₹ lakh)"
+    plt.close(fig)
