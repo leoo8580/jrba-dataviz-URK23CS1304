@@ -75,7 +75,7 @@ def build_dashboard(sales, bills):
         m, c, h = panel_data(sales, bills, opt)
         visible = (opt == 'All outlets')
 
-        # 1. Monthly revenue chart
+        # Monthly revenue
         fig.add_trace(
             go.Scatter(
                 x=m.index,
@@ -83,7 +83,7 @@ def build_dashboard(sales, bills):
                 mode='lines+markers',
                 name=opt,
                 visible=visible,
-                showlegend=True,
+                showlegend=False,
                 customdata=[format_inr(v) for v in m.values],
                 hovertemplate=(
                     '%{x}<br>'
@@ -95,7 +95,7 @@ def build_dashboard(sales, bills):
             col=1
         )
 
-        # 2. Revenue by category chart
+        # Revenue by category
         fig.add_trace(
             go.Bar(
                 x=c.values,
@@ -119,7 +119,7 @@ def build_dashboard(sales, bills):
             col=1
         )
 
-        # 3. Customer visits heatmap
+        # Customer visits heatmap
         fig.add_trace(
             go.Heatmap(
                 z=h.values,
@@ -150,7 +150,7 @@ def build_dashboard(sales, bills):
             col=2
         )
 
-    # Outlet dropdown menu
+    # Outlet dropdown
     buttons = []
 
     for i, opt in enumerate(opts):
@@ -174,6 +174,7 @@ def build_dashboard(sales, bills):
     # Dashboard layout
     fig.update_layout(
         title='Thenkoodu Kaapi — All outlets',
+        showlegend=False,
         updatemenus=[
             dict(
                 buttons=buttons,
@@ -189,12 +190,6 @@ def build_dashboard(sales, bills):
             r=90,
             t=100,
             b=60
-        ),
-        legend=dict(
-            orientation='h',
-            y=1.08,
-            x=0.5,
-            xanchor='center'
         )
     )
 
