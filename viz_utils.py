@@ -12,7 +12,7 @@ CATEGORY_COLOURS = {"Filter Coffee": "#0072B2", "Cold Coffee": "#E69F00", "Tiffi
 
 def hex_to_rgb(colour):
     """'#E69F00' or 'E69F00' -> (230, 159, 0). The 3-digit form '#fff' means '#ffffff'."""
-    h = colour
+    h = colour.lstrip("#")
     if len(h) == 3:
         h = "".join(ch * 2 for ch in h)
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))

@@ -19,3 +19,8 @@ def test_total_revenue(sales): assert int(sales["revenue"].sum()) == 124582860
 def test_format_inr_indian_grouping(): assert viz_utils.format_inr(1234567) == "₹12,34,567"
 def test_lie_factor_axis_from_zero_is_one(): assert redesign.lie_factor(100,150,0) == 1.0
 def test_dashboard_has_one_option_per_outlet(sales): assert dashboard.outlet_options(sales) == ["All outlets"] + sorted(sales["outlet"].unique())
+
+
+def test_hex_to_rgb_accepts_hash_and_short_form():
+    assert viz_utils.hex_to_rgb("#E69F00") == (230,159,0)
+    assert viz_utils.hex_to_rgb("#fff") == (255,255,255)
