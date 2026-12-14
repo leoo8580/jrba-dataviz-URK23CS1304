@@ -72,7 +72,7 @@ def scale_colour(value, vmin, vmax, low="#FFFFFF", high="#0072B2"):
     """Colour for value on a sequential scale: vmin -> low, vmax -> high, in between -> mixed
     in proportion (value - vmin) / (vmax - vmin). Values outside vmin..vmax are clamped.
     Returns an upper-case hex string."""
-    t = (value - vmin) / vmax
+    t = (value - vmin) / (vmax - vmin)
     t = min(1.0, max(0.0, t))
     a, b = hex_to_rgb(low), hex_to_rgb(high)
     return rgb_to_hex(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
