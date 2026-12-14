@@ -28,7 +28,10 @@ def format_inr(amount):
     Rounds to the nearest rupee first. Negative amounts get a minus sign: '-₹1,500'."""
     n = int(round(amount))
     sign = "-" if n < 0 else ""
-    s = f"{abs(n):,}"
+    s = str(abs(n))
+    if len(s) > 3:
+        s = s[:-3][::-1]
+        s = ",".join(s[i:i+2] for i in range(0, len(s), 2))[::-1] + "," + str(abs(n))[-3:]
     return f"{sign}₹{s}"
 
 
